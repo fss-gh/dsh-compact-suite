@@ -1,0 +1,69 @@
+{
+  "name": "dsh-compact-suite",
+  "version": "2.9.2",
+  "description": "面向本地部署的 DSH 上下文压缩控制面：面板一键立即压缩、摘要改走指定模型（省掉本地卡的全长 prefill）、让触发阈值真正生效、引擎读数对齐卡片、暂停即完整还原。基线为 dsh-compaction-threshold 1.0.3（MIT）。",
+  "license": "MIT",
+  "author": "NoiraBaka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoiraBaka/dsh-compact-suite.git"
+  },
+  "homepage": "https://github.com/NoiraBaka/dsh-compact-suite#readme",
+  "bugs": {
+    "url": "https://github.com/NoiraBaka/dsh-compact-suite/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "test/render-panel.mjs",
+    "test/host-policy.mjs",
+    "test/log-after.mjs",
+    "test/quiet-effort.mjs",
+    "test/after-repair.mjs",
+    "test/panel-portal.mjs",
+    "test/dsh-030-compat.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node test/render-panel.mjs && node test/host-policy.mjs && node test/log-after.mjs && node test/quiet-effort.mjs && node test/after-repair.mjs && node test/panel-portal.mjs && node test/dsh-030-compat.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "compaction",
+    "context",
+    "threshold",
+    "summarization"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.1",
+    "react": "^19.3.1"
+  }
+}
