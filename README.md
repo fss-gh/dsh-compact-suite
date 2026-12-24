@@ -18,13 +18,13 @@ DSH 的上下文快满时，会自动把旧对话压成一小段摘要来腾地�
 
 不用 git，不用 npm，两步。
 
-> **兼容性**：当前源码要求 DSH **0.3.0-rc.4 或更新**（`engines.dsh`）。旧版 DSH 请使用对应的历史发布。
+> **兼容性**：当前源码要求 DSH **0.4.0-alpha.1 或更新**（`engines.dsh: "^0.4.0-alpha.1"`，涵盖 0.4.x）。旧版 DSH 请使用对应的历史发布。
 
 **第 1 步：下载安装包**
 
 点下面的链接，浏览器会把它存到你的下载文件夹：
 
-[dsh-compact-suite-2.9.2.tgz](https://github.com/NoiraBaka/dsh-compact-suite/releases/download/v2.9.2/dsh-compact-suite-2.9.2.tgz)
+[dsh-compact-suite-2.10.0.tgz](https://github.com/NoiraBaka/dsh-compact-suite/releases/download/v2.10.0/dsh-compact-suite-2.10.0.tgz)
 
 **第 2 步：装进 DSH**
 
@@ -66,6 +66,10 @@ npm pack
 **为什么原版没有压缩面板？**
 
 DSH 自带的压缩是全自动的，不给你留开关。这个插件补上了面板和按钮。
+
+**DSH 0.4 之后，「保留量」怎么生效？**
+
+DSH 0.4 的 `dsh-compaction-basic` 默认 `retainTail: false`：压缩后在检查点里**引用**近期对话，不再保留一段原文尾部。这个插件接管时，只要你显式设置了保留量（包括默认的「自动」模式），就会同时写入 `retainTail: true`，让「保留量」仍然按原文尾部生效；如果保留方式选「默认」，或者关掉接管开关，则还原成引擎自己的 0.4 默认（引用模式）。触发阈值滑块、摘要模型路由与压缩记录不受影响。
 
 **装了这个，会不会把 DSH 改坏？**
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-compact-suite",
-  "version": "2.9.2",
+  "version": "2.10.0",
   "description": "面向本地部署的 DSH 上下文压缩控制面：面板一键立即压缩、摘要改走指定模型（省掉本地卡的全长 prefill）、让触发阈值真正生效、引擎读数对齐卡片、暂停即完整还原。基线为 dsh-compaction-threshold 1.0.3（MIT）。",
   "license": "MIT",
   "author": "NoiraBaka",
@@ -28,17 +28,18 @@
     "test/quiet-effort.mjs",
     "test/after-repair.mjs",
     "test/panel-portal.mjs",
-    "test/dsh-030-compat.mjs",
+    "test/retain-tail.mjs",
+    "test/dsh-040-compat.mjs",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
   ],
   "engines": {
     "node": ">=24.22.3",
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-alpha.1"
   },
   "scripts": {
-    "test": "node test/render-panel.mjs && node test/host-policy.mjs && node test/log-after.mjs && node test/quiet-effort.mjs && node test/after-repair.mjs && node test/panel-portal.mjs && node test/dsh-030-compat.mjs"
+    "test": "node test/render-panel.mjs && node test/host-policy.mjs && node test/log-after.mjs && node test/quiet-effort.mjs && node test/after-repair.mjs && node test/panel-portal.mjs && node test/retain-tail.mjs && node test/dsh-040-compat.mjs"
   },
   "keywords": [
     "dsh",
