@@ -128,6 +128,11 @@ check("the portal target is <body>, not the composer",
 
 const wrap = find(tree, "dcs-wrap");
 check("the chip still renders its own wrapper in the slot", wrap !== null);
+const trigger = wrap === null ? null : find(wrap, "dcs-btn");
+const triggerIcon = trigger === null ? null : find(trigger, "dcs-ico");
+check("the chip trigger renders an icon and a label",
+	trigger !== null && triggerIcon !== null && triggerIcon.type === "svg"
+		&& (trigger.children ?? []).some((child) => child === "chip"));
 check("the panel is not painted inside the wrapper",
 	find(withoutPortals(tree), "dcs-panel") === null);
 
